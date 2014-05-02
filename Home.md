@@ -2,7 +2,7 @@ rpi-source installs the kernel source used to build rpi-update kernels and the k
 This makes it possible to build loadable kernel modules.
 It is not possible to build modules that depends on missing parts that need to be built into the kernel proper (bool in Kconfig).
 
-[Examples on how to build various modules](Examples on how to build various modules)
+[Examples on how to build various modules](Examples-on-how-to-build-various-modules)
 
 Install
 ```text

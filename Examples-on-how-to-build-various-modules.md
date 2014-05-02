@@ -1,0 +1,183 @@
+Examples on how to build various modules
+
+When adding a section to this page, please add to the TOC as well.
+
+
+### DMA capable SPI master driver spi-bcm2708
+
+Wiki: https://github.com/notro/spi-bcm2708/wiki
+
+```text
+$ uname -a
+Linux raspberrypi 3.12.18+ #679 PREEMPT Thu May 1 14:40:27 BST 2014 armv6l GNU/Linux
+
+$ git clone https://github.com/notro/spi-bcm2708
+$ cd spi-bcm2708
+$ make
+
+# install over the old one
+$ sudo cp -v spi-bcm2708.ko /lib/modules/$(uname -r)/kernel/drivers/spi
+$ sudo depmod
+
+$ sudo modprobe spi-bcm2708
+
+$ dmesg | tail
+[14268.703890] bcm2708_spi bcm2708_spi.0: DMA channel 4 at address 0xf2007400 with irq 20
+[14268.703927] bcm2708_spi bcm2708_spi.0: DMA channel 5 at address 0xf2007500 with irq 21
+[14268.709480] bcm2708_spi bcm2708_spi.0: SPI Controller at 0x20204000 (irq 80)
+[14268.709515] bcm2708_spi bcm2708_spi.0: SPI Controller running in dma mode
+```
+
+
+### spi-config
+spi board configuration without having to recompile the kernel  
+[README](https://github.com/msperl/spi-config/blob/master/README.md)
+
+```text
+$ uname -a
+Linux raspberrypi 3.12.18+ #679 PREEMPT Thu May 1 14:40:27 BST 2014 armv6l GNU/Linux
+
+$ git clone https://github.com/msperl/spi-config
+$ cd spi-config
+$ make
+$ sudo make install
+$ sudo depmod
+```
+
+
+
+### ENC28J60 SPI Ethernet driver
+
+Forum post: http://www.raspberrypi.org/phpBB3/viewtopic.php?f=44&t=18397
+
+spi-config can be used to add SPI device
+
+```text
+$ uname -a
+Linux raspberrypi 3.12.18+ #679 PREEMPT Thu May 1 14:40:27 BST 2014 armv6l GNU/Linux
+
+$ cd linux
+
+# Enable ENC28J60:
+# Device Drivers -> Network device support -> Ethernet driver support -> Microchip devices -> <M> ENC28J60 support
+$ make menuconfig
+
+# show config diff
+$ scripts/diffconfig
+ ENC28J60 n -> m
++ENC28J60_WRITEVERIFY n
+
+# prepare for build (always after config change)
+$ make prepare
+
+# build
+$ make SUBDIRS=drivers/net/ethernet/microchip modules
+
+# install
+$ sudo make SUBDIRS=drivers/net/ethernet/microchip modules_install
+# this is needed even if the previous command runs depmod (don't know why)
+$ sudo depmod
+
+# load
+$ sudo modprobe enc28j60
+$ lsmod
+Module                  Size  Used by
+enc28j60               17844  0
+```
+
+### Microchip MCP251x SPI CAN controller
+
+spi-config can be used to add SPI device
+
+```text
+$ uname -a
+Linux raspberrypi 3.12.18+ #679 PREEMPT Thu May 1 14:40:27 BST 2014 armv6l GNU/Linux
+
+$ cd linux
+
+# Networking support -> <M> CAN bus subsystem support
+#     CAN Device Drivers -> <M> Microchip MCP251x SPI CAN controllers
+$ make menuconfig
+
+$ scripts/diffconfig
+ CAN n -> m
++CAN_8DEV_USB n
++CAN_AT91 n
++CAN_BCM m
++CAN_CALC_BITTIMING y
++CAN_CC770 n
++CAN_C_CAN n
++CAN_DEBUG_DEVICES n
++CAN_DEV m
++CAN_EMS_USB n
++CAN_ESD_USB2 n
++CAN_GW m
++CAN_KVASER_USB n
++CAN_LEDS n
++CAN_MCP251X m
++CAN_PEAK_USB n
++CAN_RAW m
++CAN_SJA1000 n
++CAN_SLCAN n
++CAN_SOFTING n
++CAN_VCAN n
++NET_EMATCH_CANID n
+
+# prepare for build (always after config change)
+$ make prepare
+
+# build
+$ make SUBDIRS=net/can modules
+  CC [M]  net/can/bcm.o
+  CC [M]  net/can/gw.o
+  CC [M]  net/can/raw.o
+  CC [M]  net/can/af_can.o
+  CC [M]  net/can/proc.o
+  LD [M]  net/can/can.o
+  LD [M]  net/can/can-raw.o
+  LD [M]  net/can/can-bcm.o
+  LD [M]  net/can/can-gw.o
+  Building modules, stage 2.
+  MODPOST 4 modules
+  CC      net/can/can-bcm.mod.o
+  LD [M]  net/can/can-bcm.ko
+  CC      net/can/can-gw.mod.o
+  LD [M]  net/can/can-gw.ko
+  CC      net/can/can-raw.mod.o
+  LD [M]  net/can/can-raw.ko
+  CC      net/can/can.mod.o
+  LD [M]  net/can/can.ko
+
+$ make SUBDIRS=drivers/net/can modules
+  CC [M]  drivers/net/can/dev.o
+  LD [M]  drivers/net/can/can-dev.o
+  CC [M]  drivers/net/can/mcp251x.o
+  Building modules, stage 2.
+  MODPOST 2 modules
+  CC      drivers/net/can/can-dev.mod.o
+  LD [M]  drivers/net/can/can-dev.ko
+  CC      drivers/net/can/mcp251x.mod.o
+  LD [M]  drivers/net/can/mcp251x.ko
+
+# install
+$ sudo make SUBDIRS=net/can modules_install
+$ sudo make SUBDIRS=drivers/net/can modules_install
+$ sudo depmod
+
+# load
+$ sudo modprobe mcp251x
+$ dmesg | tail
+[16352.509840] CAN device driver interface
+$ lsmod
+Module                  Size  Used by
+mcp251x                 9589  0
+can_dev                 9774  1 mcp251x
+```
+
+Use spi-config to add device
+```text
+sudo modprobe spi-config devices=bus=0:cs=0:modalias=mcp2515:speed=10000000:gpioirq=25:pd=20:pdu32-0=16000000:pdu32-4=0x2002
+```
+
+Links:
+* http://elinux.org/RPi_CANBus

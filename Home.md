@@ -1,33 +1,19 @@
-rpi-source installs the kernel source used to build rpi-update kernels and the kernel on the Raspian image.
-This makes it possible to build loadable kernel modules.
-It is not possible to build modules that depends on missing parts that need to be built into the kernel proper (bool in Kconfig).
+rpi-source installs the kernel source used to build rpi-update kernels and the kernel on the Raspian image.  
+This makes it possible to build loadable kernel modules.  
+It is not possible to build modules that depend on missing parts that need to be built into the kernel proper (bool in Kconfig).
 
 [Examples on how to build various modules](Examples-on-how-to-build-various-modules)
 
 Install
 ```text
+sudo wget https://raw.githubusercontent.com/notro/rpi-source/master/rpi-source -O /usr/bin/rpi-source && sudo chmod +x /usr/bin/rpi-source
+```
+Run
+```text
 rpi-source
 ```
 
-Always run 'make prepare' after changing the kernel config
-
-Show kernel config diff between current and previous config
-```text
-$ scripts/diffconfig
- ENC28J60 n -> m
-+ENC28J60_WRITEVERIFY n
-```
-Show config diff against the running kernel
-```text
-$ cd linux
-$ zcat /proc/config.gz > .config.running
-$ scripts/diffconfig .config.running .config
-```
-
-
-
-
-#### gcc version
+#### gcc version check
 
 ```text
 ERROR:
@@ -90,7 +76,23 @@ This library is needed when running 'make menuconfig'
  *** ncurses-devel is NOT installed. Needed by 'make menuconfig'. On Debian: apt-get install ncurses-dev
 ```
 
-# install prerequisites
+Install prerequisites
 ```text
 $ sudo apt-get install libncurses5-dev
+```
+
+### Misc
+Always run 'make prepare' after changing the kernel config
+
+Show kernel config diff between current and previous config
+```text
+$ scripts/diffconfig
+ ENC28J60 n -> m
++ENC28J60_WRITEVERIFY n
+```
+Show config diff against the running kernel
+```text
+$ cd linux
+$ zcat /proc/config.gz > .config.running
+$ scripts/diffconfig .config.running .config
 ```

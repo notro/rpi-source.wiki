@@ -4,6 +4,7 @@ Examples on how to build various modules
 * [spi-config](Examples-on-how-to-build-various-modules#spi-config)
 * [ENC28J60 SPI Ethernet driver](Examples-on-how-to-build-various-modules#enc28j60-spi-ethernet-driver)
 * [Microchip MCP251x SPI CAN controller](Examples-on-how-to-build-various-modules#microchip-mcp251x-spi-can-controller)
+* [PCF8574](Examples-on-how-to-build-various-modules#pcf8574)
 
 When adding a section to this page, please add to the TOC as well.
 
@@ -185,3 +186,43 @@ sudo modprobe spi-config devices=bus=0:cs=0:modalias=mcp2515:speed=10000000:gpio
 
 Links:
 * http://elinux.org/RPi_CANBus
+
+### PCF8574
+
+```text
+$ uname -a
+Linux raspberrypi 3.12.18+ #679 PREEMPT Thu May 1 14:40:27 BST 2014 armv6l GNU/Linux
+
+$ cd linux
+
+# Enable PCF857x:
+# Device Drivers -> -*- GPIO Support -> <M> PCF857x, PCA{85,96}7x, and MAX732[89] I2C GPIO expanders
+$ make menuconfig
+$ make prepare
+
+# build
+$ make SUBDIRS=drivers/gpio modules
+  CC [M]  drivers/gpio/gpio-pcf857x.o
+  Building modules, stage 2.
+  MODPOST 1 modules
+  CC      drivers/gpio/gpio-pcf857x.mod.o
+  LD [M]  drivers/gpio/gpio-pcf857x.ko
+
+# install
+$ sudo make SUBDIRS=drivers/gpio modules_install
+  INSTALL drivers/gpio/gpio-pcf857x.ko
+  DEPMOD  3.12.18+
+$ sudo depmod
+
+# load driver
+$ sudo modprobe i2c-bcm2708
+$ sudo modprobe i2c-dev
+$ sudo modprobe gpio-pcf857x
+$ echo pcf8574 0x39 | sudo tee /sys/bus/i2c/devices/i2c-1/new_device
+
+# I don't have the chip so probing fails. If you have it, please add the correct ouput.
+$ dmesg | tail
+[14724.201058] pcf857x: probe of 1-0039 failed with error -5
+[14724.201111] i2c i2c-1: new_device: Instantiated device pcf8574 at 0x39
+
+```

@@ -81,6 +81,19 @@ Install prerequisites
 $ sudo apt-get install libncurses5-dev
 ```
 
+### ~/linux/Module.symvers
+
+Module.symvers contains all the symbols the kernel and modules has exported, and was made during the kernel build process.
+This file is used later to find needed symbols when building modules.
+
+But if we build a module that exports a symbol, and another module we build needs that symbol, we get warnings.  
+The build system can't find that symbol in ~/linux/Module.symvers.  
+We need to tell the build system where this symbol is. This can be done with KBUILD_EXTRA_SYMBOLS pointing to the needed Module.symvers in the build directory of the exporting module.  
+See [mcp2515a](Examples-on-how-to-build-various-modules#mcp2515a) for an example.
+
+* [6.3 Symbols From Another External Module](https://www.kernel.org/doc/Documentation/kbuild/modules.txt)
+
+
 ### Misc
 Always run 'make prepare' after changing the kernel config
 
@@ -96,3 +109,4 @@ $ cd linux
 $ zcat /proc/config.gz > .config.running
 $ scripts/diffconfig .config.running .config
 ```
+

@@ -6,6 +6,7 @@ Examples on how to build various modules
 * [Microchip MCP251x SPI CAN controller](#microchip-mcp251x-spi-can-controller)
 * [mcp2515a](#mcp2515a)
 * [PCF8574](#pcf8574)
+* [rpi_power_switch](#rpi_power_switch)
 
 When adding a section to this page, please add to the TOC as well.
 
@@ -280,4 +281,43 @@ $ dmesg | tail
 [14724.201058] pcf857x: probe of 1-0039 failed with error -5
 [14724.201111] i2c i2c-1: new_device: Instantiated device pcf8574 at 0x39
 
+```
+
+
+### rpi_power_switch
+
+Use an active low push button to turn the Raspberry Pi off and on.  
+It does not actually turn the power off, but it halts Linux and restarts again.
+```text
+$ uname -a
+Linux raspberrypi 3.12.18+ #680 PREEMPT Sat May 3 19:29:46 BST 2014 armv6l GNU/Linux
+
+$ cd
+$ git clone https://github.com/notro/fbtft_tools.git
+$ cd fbtft_tools/rpi_power_switch/
+
+$ make
+make -C /lib/modules/3.12.18+/build M=/home/pi/fbtft_tools/rpi_power_switch modules
+make[1]: Entering directory `/home/pi/linux-b09a27249d61475e4423607f7632a5aa6e7b3a53'
+  CC [M]  /home/pi/fbtft_tools/rpi_power_switch/rpi_power_switch.o
+  Building modules, stage 2.
+  MODPOST 1 modules
+  CC      /home/pi/fbtft_tools/rpi_power_switch/rpi_power_switch.mod.o
+  LD [M]  /home/pi/fbtft_tools/rpi_power_switch/rpi_power_switch.ko
+make[1]: Leaving directory `/home/pi/linux-b09a27249d61475e4423607f7632a5aa6e7b3a53'
+
+$ sudo make install
+make -C /lib/modules/3.12.18+/build M=/home/pi/fbtft_tools/rpi_power_switch modules_install
+make[1]: Entering directory `/home/pi/linux-b09a27249d61475e4423607f7632a5aa6e7b3a53'
+  INSTALL /home/pi/fbtft_tools/rpi_power_switch/rpi_power_switch.ko
+  DEPMOD  3.12.18+
+make[1]: Leaving directory `/home/pi/linux-b09a27249d61475e4423607f7632a5aa6e7b3a53'
+
+$ sudo depmod
+
+# push button switch on GPIO22
+$ sudo modprobe rpi_power_switch gpio_pin=22
+
+$ dmesg | tail
+[15727.712073] Adafruit Industries' power switch driver v1.7
 ```

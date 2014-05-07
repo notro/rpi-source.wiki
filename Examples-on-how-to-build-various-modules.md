@@ -1,12 +1,11 @@
 Examples on how to build various modules
 
-* [DMA capable SPI master driver spi-bcm2708](Examples-on-how-to-build-various-modules#dma-capable-spi-master-driver-spi-bcm2708)
-* [spi-config](Examples-on-how-to-build-various-modules#spi-config)
-* [ENC28J60 SPI Ethernet driver](Examples-on-how-to-build-various-modules#enc28j60-spi-ethernet-driver)
-* [Microchip MCP251x SPI CAN controller](Examples-on-how-to-build-various-modules#microchip-mcp251x-spi-can-controller)
-* [mcp2515a](Examples-on-how-to-build-various-modules#mcp2515a)
+* [DMA capable SPI master driver spi-bcm2708](#dma-capable-spi-master-driver-spi-bcm2708)
+* [spi-config](#spi-config)
+* [ENC28J60 SPI Ethernet driver](#enc28j60-spi-ethernet-driver)
+* [Microchip MCP251x SPI CAN controller](#microchip-mcp251x-spi-can-controller)
+* [mcp2515a](#mcp2515a)
 * [PCF8574](#pcf8574)
-* [PCF8574](Examples-on-how-to-build-various-modules#pcf8574)
 
 When adding a section to this page, please add to the TOC as well.
 

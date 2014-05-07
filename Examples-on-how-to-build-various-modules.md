@@ -8,7 +8,8 @@ Examples on how to build various modules
 * [PCF8574](#pcf8574)
 * [rpi_power_switch](#rpi_power_switch)
 
-When adding a section to this page, please add to the TOC as well.
+When adding a section to this page, please add to the TOC as well.  
+Everyone with a Github account can edit this page.
 
 ### DMA capable SPI master driver spi-bcm2708
 

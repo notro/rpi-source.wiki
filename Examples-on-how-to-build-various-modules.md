@@ -4,6 +4,8 @@ Examples on how to build various modules
 * [spi-config](Examples-on-how-to-build-various-modules#spi-config)
 * [ENC28J60 SPI Ethernet driver](Examples-on-how-to-build-various-modules#enc28j60-spi-ethernet-driver)
 * [Microchip MCP251x SPI CAN controller](Examples-on-how-to-build-various-modules#microchip-mcp251x-spi-can-controller)
+* [mcp2515a](Examples-on-how-to-build-various-modules#mcp2515a)
+* [PCF8574](#pcf8574)
 * [PCF8574](Examples-on-how-to-build-various-modules#pcf8574)
 
 When adding a section to this page, please add to the TOC as well.
@@ -186,6 +188,60 @@ sudo modprobe spi-config devices=bus=0:cs=0:modalias=mcp2515:speed=10000000:gpio
 
 Links:
 * http://elinux.org/RPi_CANBus
+
+
+### mcp2515a
+New implementation of the mcp251x driver with low latency/low IRQ in mind making use of asyncronous SPI
+
+First install the CAN subsystem modules mentioned in the previous example.
+
+```text
+$ uname -a
+Linux raspberrypi 3.12.18+ #680 PREEMPT Sat May 3 19:29:46 BST 2014 armv6l GNU/Linux
+
+$ cd
+$ git clone https://github.com/msperl/mcp2515a.git
+$ cd mcp2515a
+```
+Remove enc28j60.o from the Makefile
+
+KBUILD_EXTRA_SYMBOLS is needed to make the can_dev symbols available ([6.3 Symbols From Another External Module](https://www.kernel.org/doc/Documentation/kbuild/modules.txt)).
+```text
+$ make XTRA="KBUILD_EXTRA_SYMBOLS=~/linux/drivers/net/can/Module.symvers"
+make -C /lib/modules/3.12.18+/build KBUILD_EXTRA_SYMBOLS=~/linux/drivers/net/can/Module.symvers M=/home/pi/mcp2515a modules
+make[1]: Entering directory `/home/pi/linux-b09a27249d61475e4423607f7632a5aa6e7b3a53'
+  CC [M]  /home/pi/mcp2515a/mcp2515a.o
+/home/pi/mcp2515a/mcp2515a.c: In function âmcp2515a_free_transfersâ:
+/home/pi/mcp2515a/mcp2515a.c:463:6: warning: unused variable âiâ [-Wunused-variable]
+/home/pi/mcp2515a/mcp2515a.c: At top level:
+/home/pi/mcp2515a/mcp2515a.c:72:13: warning: âset_lowâ defined but not used [-Wunused-function]
+/home/pi/mcp2515a/mcp2515a.c:79:13: warning: âset_highâ defined but not used [-Wunused-function]
+  Building modules, stage 2.
+  MODPOST 1 modules
+  CC      /home/pi/mcp2515a/mcp2515a.mod.o
+  LD [M]  /home/pi/mcp2515a/mcp2515a.ko
+make[1]: Leaving directory `/home/pi/linux-b09a27249d61475e4423607f7632a5aa6e7b3a53'
+
+$ sudo make XTRA="KBUILD_EXTRA_SYMBOLS=~/linux/drivers/net/can/Module.symvers" install
+make -C /lib/modules/3.12.18+/build KBUILD_EXTRA_SYMBOLS=~/linux/drivers/net/can/Module.symvers M=/home/pi/mcp2515a modules modules_install
+make[1]: Entering directory `/home/pi/linux-b09a27249d61475e4423607f7632a5aa6e7b3a53'
+  LD      /home/pi/mcp2515a/built-in.o
+  Building modules, stage 2.
+  MODPOST 1 modules
+  INSTALL /home/pi/mcp2515a/mcp2515a.ko
+  DEPMOD  3.12.18+
+make[1]: Leaving directory `/home/pi/linux-b09a27249d61475e4423607f7632a5aa6e7b3a53'
+sync
+
+$ sudo depmod
+$ sudo modprobe mcp2515a
+$ lsmod
+Module                  Size  Used by
+mcp2515a               12523  0
+can_dev                 9927  1 mcp2515a
+
+```
+
 
 ### PCF8574
 

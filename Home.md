@@ -93,6 +93,9 @@ See [mcp2515a](Examples-on-how-to-build-various-modules#mcp2515a) for an example
 
 * [6.3 Symbols From Another External Module](https://www.kernel.org/doc/Documentation/kbuild/modules.txt)
 
+I had a situation after building several modules that loading the module failed with some format error. It turned out that ~/linux/Module.symvers had changed somehow.  
+If that happens, there is a backup file Module.symvers.backup. The timestamps will differ if it has changed.
+
 
 ### Misc
 Always run 'make prepare' after changing the kernel config

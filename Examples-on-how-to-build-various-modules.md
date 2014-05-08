@@ -7,6 +7,7 @@ Examples on how to build various modules
 * [mcp2515a](#mcp2515a)
 * [PCF8574](#pcf8574)
 * [rpi_power_switch](#rpi_power_switch)
+* [Hello World example](#hello-world-example)
 
 When adding a section to this page, please add to the TOC as well.  
 Everyone with a Github account can edit this page.
@@ -321,4 +322,42 @@ $ sudo modprobe rpi_power_switch gpio_pin=22
 
 $ dmesg | tail
 [15727.712073] Adafruit Industries' power switch driver v1.7
+```
+
+
+### Hello World example
+
+Classic Hello World example for a loadable kernel module ([LKM](http://en.wikipedia.org/wiki/Loadable_kernel_module)).
+
+```text
+mkdir hello && cd hello
+```
+Makefile
+```text
+obj-m := hello.o
+```
+hello.c
+```text
+#include <linux/module.h>
+#include <linux/kernel.h>
+
+int hello_init(void)
+{
+	pr_alert("Hello World :)\n");
+	return 0;
+}
+void hello_exit(void)
+{
+	pr_alert("Goodbye World!\n");
+}
+module_init(hello_init);
+module_exit(hello_exit);
+```
+
+```text
+$ make -C /lib/modules/$(uname -r)/build M=$(pwd) modules
+$ sudo insmod hello.ko
+[58728.008906] Hello World :)
+$ sudo rmmod hello
+[58732.440677] Goodbye World!
 ```

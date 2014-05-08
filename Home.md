@@ -97,6 +97,18 @@ I had a situation after building several modules that loading the module failed 
 If that happens, there is a backup file Module.symvers.backup. The timestamps will differ if it has changed.
 
 
+### Kernel taint
+The kernel can be tainted in various ways. One of them is loading an out-of-tree module.
+```text
+$ cat /proc/sys/kernel/tainted
+4096
+```
+From https://www.kernel.org/doc/Documentation/sysctl/kernel.txt
+```text
+4096 - An out-of-tree module has been loaded.
+```
+
+
 ### Misc
 Always run 'make prepare' after changing the kernel config
 

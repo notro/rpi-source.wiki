@@ -2,6 +2,8 @@ rpi-source installs the kernel source used to build rpi-update kernels and the k
 This makes it possible to build loadable kernel modules.  
 It is not possible to build modules that depend on missing parts that need to be built into the kernel proper (bool in Kconfig).
 
+The script uses sudo internally when self-updating and when making the links */lib/modules/$(uname -r)/{build,source}*
+
 [Examples on how to build various modules](Examples-on-how-to-build-various-modules)
 
 Install

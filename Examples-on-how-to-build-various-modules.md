@@ -8,6 +8,7 @@ Examples on how to build various modules
 * [PCF8574](#pcf8574)
 * [rpi_power_switch](#rpi_power_switch)
 * [Hello World example](#hello-world-example)
+* [TP-Link TL-WN725N version 2 lwfinger](#hello)
 
 When adding a section to this page, please add to the TOC as well.  
 Everyone with a Github account can edit this page.
@@ -361,3 +362,31 @@ $ sudo insmod hello.ko
 $ sudo rmmod hello
 [58732.440677] Goodbye World!
 ```
+
+
+### TP-Link TL-WN725N version 2 lwfinger
+Ref: http://tech.enekochan.com/2014/03/08/new-script-to-compile-tp-link-tl-wn725n-version-2-lwfinger-driver-in-raspbian/
+
+```text
+$ uname -a
+Linux raspberrypi 3.12.21+ #1 PREEMPT Sat Jun 14 13:44:18 CEST 2014 armv6l GNU/Linux
+
+$ git clone https://github.com/lwfinger/rtl8188eu.git
+$ cd rtl8188eu
+
+$ make all
+
+$ sudo make install
+
+$ sudo depmod
+
+$ sudo modprobe 8188eu
+
+$ lsmod
+Module                  Size  Used by
+8188eu                796381  0
+
+```
+
+Tag: raspberry pi  
+Tag: rpi  

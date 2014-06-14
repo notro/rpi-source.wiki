@@ -387,6 +387,3 @@ Module                  Size  Used by
 8188eu                796381  0
 
 ```
-
-Tag: raspberry pi  
-Tag: rpi  

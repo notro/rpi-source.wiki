@@ -8,7 +8,7 @@ Examples on how to build various modules
 * [PCF8574](#pcf8574)
 * [rpi_power_switch](#rpi_power_switch)
 * [Hello World example](#hello-world-example)
-* [TP-Link TL-WN725N version 2 lwfinger](#hello)
+* [TP-Link TL-WN725N version 2 lwfinger](#tp-link-tl-wn725n-version-2-lwfinger)
 
 When adding a section to this page, please add to the TOC as well.  
 Everyone with a Github account can edit this page.

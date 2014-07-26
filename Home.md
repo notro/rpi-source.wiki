@@ -84,6 +84,24 @@ Install prerequisites
 $ sudo apt-get install libncurses5-dev
 ```
 
+## Misc
+
+### make prepare
+Always run 'make prepare' after changing the kernel config
+
+Show kernel config diff between current and previous config
+```text
+$ scripts/diffconfig
+ ENC28J60 n -> m
++ENC28J60_WRITEVERIFY n
+```
+Show config diff against the running kernel
+```text
+$ cd linux
+$ zcat /proc/config.gz > .config.running
+$ scripts/diffconfig .config.running .config
+```
+
 ### ~/linux/Module.symvers
 
 Module.symvers contains all the symbols the kernel and modules has exported, and was made during the kernel build process.
@@ -109,22 +127,5 @@ $ cat /proc/sys/kernel/tainted
 From https://www.kernel.org/doc/Documentation/sysctl/kernel.txt
 ```text
 4096 - An out-of-tree module has been loaded.
-```
-
-
-### Misc
-Always run 'make prepare' after changing the kernel config
-
-Show kernel config diff between current and previous config
-```text
-$ scripts/diffconfig
- ENC28J60 n -> m
-+ENC28J60_WRITEVERIFY n
-```
-Show config diff against the running kernel
-```text
-$ cd linux
-$ zcat /proc/config.gz > .config.running
-$ scripts/diffconfig .config.running .config
 ```
 

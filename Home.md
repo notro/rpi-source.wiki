@@ -37,6 +37,59 @@ $ gcc --version | grep gcc
 gcc (Debian 4.6.3-14+rpi1) 4.6.3
 ```
 
+#### Install gcc 4.8
+
+The latest kernels are built with gcc 4.8
+
+Check if it has entered backports:
+```
+sudo apt-get install -y gcc-4.8 g++-4.8
+```
+
+If not, add jessie (testing) source:
+```
+sudo nano /etc/apt/sources.list.d/jessie.list
+```
+Add this line:
+```
+deb http://mirrordirector.raspbian.org/raspbian/ jessie main contrib non-free rpi
+```
+Fetch package lists:
+```
+sudo apt-get update
+```
+
+Install 4.8
+```
+sudo apt-get install -y gcc-4.8 g++-4.8
+
+# Package configuration
+# Configuring libc6:armhf
+# Restart services during package upgrades without asking?
+# <Yes>
+```
+Setup gcc versions
+```
+sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-4.6 20
+sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-4.8 50
+sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-4.6 20
+sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-4.8 50
+```
+Current gcc version
+```
+$ gcc --version
+gcc (Raspbian 4.8.3-5) 4.8.3
+```
+
+gcc version can be changed with:
+```
+sudo update-alternatives --config gcc
+```
+
+#### Install gcc 4.7
+
+Older kernels are built with 4.7
+
 Install 4.7
 ```text
 $ sudo apt-get install gcc-4.7 g++-4.7

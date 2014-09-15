@@ -279,10 +279,10 @@ $ sudo modprobe i2c-dev
 $ sudo modprobe gpio-pcf857x
 $ echo pcf8574 0x39 | sudo tee /sys/bus/i2c/devices/i2c-1/new_device
 
-# I don't have the chip so probing fails. If you have it, please add the correct ouput.
+# Output added by mikroskeem
 $ dmesg | tail
-[14724.201058] pcf857x: probe of 1-0039 failed with error -5
-[14724.201111] i2c i2c-1: new_device: Instantiated device pcf8574 at 0x39
+[  703.075077] pcf857x 1-0038: probed
+[  703.080759] i2c i2c-1: new_device: Instantiated device pcf8574 at 0x38
 
 ```
 

@@ -87,6 +87,7 @@ gcc version can be changed with:
 ```
 sudo update-alternatives --config gcc
 ```
+Slightly different method: http://somewideopenspace.wordpress.com/2014/02/28/gcc-4-8-on-raspberry-pi-wheezy/
 
 #### Install gcc 4.7
 
@@ -183,4 +184,3 @@ From https://www.kernel.org/doc/Documentation/sysctl/kernel.txt
 ```text
 4096 - An out-of-tree module has been loaded.
 ```
-

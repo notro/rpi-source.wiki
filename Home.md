@@ -161,7 +161,13 @@ $ scripts/diffconfig .config.running .config
 ### ~/linux/Module.symvers
 
 Module.symvers contains all the symbols the kernel and modules has exported, and was made during the kernel build process.
-This file is used later to find needed symbols when building modules.
+This file is used later to find needed symbols when building modules. If it was missing (or empty) during building of a module, you might get a not very helpful error message when loading the module. But dmesg will help:
+```text
+$ sudo modprobe elo
+ERROR: could not insert 'elo': Exec format error
+$ dmesg |tail -n 1
+[19988.002342] elo: no symbol version for module_layout
+```
 
 But if we build a module that exports a symbol, and another module we build needs that symbol, we get warnings.  
 The build system can't find that symbol in ~/linux/Module.symvers.  

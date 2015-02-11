@@ -1,3 +1,8 @@
+**Discontinued**  
+2015-02-11  
+I haven't got the time to maintain this anymore. If anyone want's to pick it up, please do.  
+It doesn't work with the Pi2 kernel.  
+
 rpi-source installs the kernel source used to build rpi-update kernels and the kernel on the Raspian image.  
 This makes it possible to build loadable kernel modules.  
 It is not possible to build modules that depend on missing parts that need to be built into the kernel proper (bool in Kconfig).

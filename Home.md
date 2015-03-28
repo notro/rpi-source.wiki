@@ -59,6 +59,8 @@ Note: If you don't use version 4.8.3 or higher, make prepare_modules will likely
 ```
 (bug filed [here](https://github.com/raspberrypi/linux/issues/758))
 
+Before continuing with adding the jessie source to apt-get, read [this](https://somewideopenspace.wordpress.com/2014/02/28/gcc-4-8-on-raspberry-pi-wheezy/), where the author demonstrates a nice way of prioritizing the wheezy repo over the jessie repo.  People have [discussed](https://github.com/raspberrypi/linux/issues/758#issuecomment-69044777) having issues after the jessie souce is added.  FYI.
+
 
 To get gcc 4.8.3 or higher, add jessie (testing) source:
 ```
@@ -72,6 +74,7 @@ Fetch package lists:
 ```
 sudo apt-get update
 ```
+
 
 Install 4.8
 ```

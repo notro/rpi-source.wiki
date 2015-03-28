@@ -48,12 +48,19 @@ gcc (Debian 4.6.3-14+rpi1) 4.6.3
 
 The latest kernels are built with gcc 4.8
 
-Check if it has entered backports:
+Check if gcc 4.8.3 or higher is available:
 ```
-sudo apt-get install -y gcc-4.8 g++-4.8
+sudo apt-get install gcc-4.8 g++-4.8
 ```
 
-If not, add jessie (testing) source:
+Note: If you don't use version 4.8.3 or higher, make prepare_modules will likely fail with this error:
+```
+#error Your compiler is too buggy; it is known to miscompile kernels
+```
+(bug filed [here](https://github.com/raspberrypi/linux/issues/758))
+
+
+To get gcc 4.8.3 or higher, add jessie (testing) source:
 ```
 sudo nano /etc/apt/sources.list.d/jessie.list
 ```

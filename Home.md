@@ -1,7 +1,6 @@
-**Discontinued**  
-2015-02-11  
-I haven't got the time to maintain this anymore. If anyone want's to pick it up, please do.  
-It doesn't work with the Pi2 kernel.  
+As of April 2015 PeterOGB has offered to maintain this code.
+
+First job is to make it work on both Pi1 and Pi2 Kernels.
 
 rpi-source installs the kernel source used to build rpi-update kernels and the kernel on the Raspian image.  
 This makes it possible to build loadable kernel modules.  

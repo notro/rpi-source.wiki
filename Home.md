@@ -1,6 +1,6 @@
 As of April 2015 PeterOGB has offered to maintain this code.
 
-First job is to make it work on both Pi1 and Pi2 Kernels.
+Pi1 and Pi2 Kernels are now supported.
 
 rpi-source installs the kernel source used to build rpi-update kernels and the kernel on the Raspian image.  
 This makes it possible to build loadable kernel modules.  

@@ -1,3 +1,5 @@
+**Issue [#13](https://github.com/notro/rpi-source/issues/13)**: Currently a workaround is necessary on the latest kernels. Run ```sudo modprobe configs``` before rpi-source.
+
 As of April 2015 PeterOGB has offered to maintain this code.
 
 Pi1 and Pi2 Kernels are now supported.

@@ -50,6 +50,11 @@ $ dmesg | tail -1
 $ sudo rmmod hello
 $ dmesg | tail -1
 [58732.440677] Goodbye World!
+
+# Install module (/lib/modules/<ver>/extra/hello.ko)
+$ sudo make -C /lib/modules/$(uname -r)/build M=$(pwd) modules_install
+$ sudo depmod
+$ sudo modprobe hello
 ```
 
 

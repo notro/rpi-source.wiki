@@ -1,7 +1,6 @@
 Examples on how to build various modules
 
 * [Hello World example](#hello-world-example)
-* [DMA capable SPI master driver spi-bcm2708](#dma-capable-spi-master-driver-spi-bcm2708)
 * [spi-config](#spi-config)
 * [ENC28J60 SPI Ethernet driver](#enc28j60-spi-ethernet-driver)
 * [Microchip MCP251x SPI CAN controller](#microchip-mcp251x-spi-can-controller)
@@ -55,32 +54,6 @@ $ dmesg | tail -1
 $ sudo make -C /lib/modules/$(uname -r)/build M=$(pwd) modules_install
 $ sudo depmod
 $ sudo modprobe hello
-```
-
-
-### DMA capable SPI master driver spi-bcm2708
-
-Wiki: https://github.com/notro/spi-bcm2708/wiki
-
-```text
-$ uname -a
-Linux raspberrypi 3.12.18+ #679 PREEMPT Thu May 1 14:40:27 BST 2014 armv6l GNU/Linux
-
-$ git clone https://github.com/notro/spi-bcm2708
-$ cd spi-bcm2708
-$ make
-
-# install over the old one
-$ sudo cp -v spi-bcm2708.ko /lib/modules/$(uname -r)/kernel/drivers/spi
-$ sudo depmod
-
-$ sudo modprobe spi-bcm2708
-
-$ dmesg | tail
-[14268.703890] bcm2708_spi bcm2708_spi.0: DMA channel 4 at address 0xf2007400 with irq 20
-[14268.703927] bcm2708_spi bcm2708_spi.0: DMA channel 5 at address 0xf2007500 with irq 21
-[14268.709480] bcm2708_spi bcm2708_spi.0: SPI Controller at 0x20204000 (irq 80)
-[14268.709515] bcm2708_spi bcm2708_spi.0: SPI Controller running in dma mode
 ```
 
 

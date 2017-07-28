@@ -1,4 +1,9 @@
-As of April 2015 PeterOGB has offered to maintain this code.
+There is a kernel-headers Raspbian package now:
+https://www.raspberrypi.org/documentation/linux/kernel/headers.md
+
+rpi-source is helpful if you use rpi-update kernels or want to build an in-kernel module.
+
+------
 
 Pi1 and Pi2 Kernels are now supported.
 

@@ -11,9 +11,12 @@ It is not possible to build modules that depend on missing parts that need to be
 
 The script uses sudo internally when self-updating and when making the links */lib/modules/$(uname -r)/{build,source}*
 
-Note: rpi-source is supported from Linux version 3.10.37 (when Module.symvers appeared in the repo)
-
 [Examples on how to build various modules](Examples-on-how-to-build-various-modules)
+
+Dependencies
+```text
+sudo apt-get install git bc bison flex libssl-dev
+```
 
 Install
 ```text

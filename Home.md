@@ -1,3 +1,7 @@
+**rpi-source development has moved to https://github.com/RPi-Distro/rpi-source**
+
+------
+
 There is a kernel-headers Raspbian package now:
 https://www.raspberrypi.org/documentation/linux/kernel/headers.md
 
